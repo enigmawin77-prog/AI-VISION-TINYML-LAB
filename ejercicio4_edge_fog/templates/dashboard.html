@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tablero Fog - Laboratorio Semana 16 (Edge &amp; TinyML)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --libre: #16a34a;
+      --libre-bg: #dcfce7;
+      --ocupado: #dc2626;
+      --ocupado-bg: #fee2e2;
+      --mantenimiento: #d97706;
+      --mantenimiento-bg: #fef3c7;
+      --sinsenal: #475569;
+      --sinsenal-bg: #e2e8f0;
+      --accent: #2563eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 18px 24px;
+    }
+    .sim-banner {
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 10px 16px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    .sim-badge {
+      background: #f59e0b;
+      color: #111827;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.4px;
+    }
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 22px; font-weight: 700; }
+    .subtitle { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .kpi-label { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 22px; font-weight: 700; margin-top: 4px; color: var(--text); }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    .panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .stations-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .station-card {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #fafbfc;
+    }
+    .station-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .station-id { font-weight: 800; font-size: 16px; }
+    .pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .pill-LIBRE { background: var(--libre-bg); color: var(--libre); }
+    .pill-OCUPADO { background: var(--ocupado-bg); color: var(--ocupado); }
+    .pill-MANTENIMIENTO { background: var(--mantenimiento-bg); color: var(--mantenimiento); }
+    .pill-SIN_SENAL { background: var(--sinsenal-bg); color: var(--sinsenal); }
+
+    .border-LIBRE { border-color: #86efac; background: #f0fdf4; }
+    .border-OCUPADO { border-color: #fca5a5; background: #fef2f2; }
+    .border-MANTENIMIENTO { border-color: #fcd34d; background: #fffbeb; }
+    .border-SIN_SENAL { border-color: #cbd5e1; background: #f8fafc; }
+
+    .meta-line { font-size: 11px; color: var(--muted); line-height: 1.45; }
+
+    .floor-plan {
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      padding: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    th, td {
+      text-align: left;
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: #f8fafc;
+    }
+    .mono { font-family: Consolas, monospace; font-size: 11px; }
+    .bottom-panel { margin-top: 4px; }
+    .counts-strip {
+      display: flex;
+      gap: 10px;
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+    .motion-highlight {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="sim-banner">
+    <div>
+      <strong>SISTEMA EDGE &amp; FOG – SEMANA 16</strong> &nbsp;|&nbsp;
+      Servidor Fog (FastAPI + SQLite) consolidando inferencias locales TFLite INT8
+    </div>
+    <span class="sim-badge">MODO SIMULACIÓN PC · SIN HARDWARE FÍSICO</span>
+  </div>
+
+  <div class="header-row">
+    <div>
+      <h1>Tablero de Monitoreo de Laboratorio (Edge Visual + TinyML Movimiento)</h1>
+      <div class="subtitle">Persistencia en SQLite · Prevención idempotente de duplicados · Recuperación automática ante corte de enlace</div>
+    </div>
+    <div class="subtitle" id="last-refresh">Actualizando...</div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Eventos Únicos (SQLite)</div>
+      <div class="kpi-val" id="kpi-unique">0</div>
+      <div class="kpi-sub" id="kpi-by-type">Visual: 0 · Mov.: 0</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Duplicados Bloqueados</div>
+      <div class="kpi-val" id="kpi-dups">0</div>
+      <div class="kpi-sub">Integridad por <code>event_id</code></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Resumen Puestos</div>
+      <div class="kpi-val" id="kpi-stations-summary">-</div>
+      <div class="kpi-sub" id="kpi-stations-detail">LIBRE / OCUPADO / MANT. / SIN SEÑAL</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Último Movimiento TinyML</div>
+      <div class="kpi-val" id="kpi-motion-latest" style="font-size:17px;">Sin datos</div>
+      <div class="kpi-sub" id="kpi-motion-conf">Modelo: movimiento.tflite</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Estado del Nodo Fog</div>
+      <div class="kpi-val" style="color:#16a34a; font-size:18px;">EN LÍNEA</div>
+      <div class="kpi-sub" id="kpi-last-ev">Esperando eventos JSON</div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <div class="panel">
+      <div class="panel-title">
+        <span>Estado Actual de Puestos (P01 – P04)</span>
+        <div class="counts-strip" id="counts-strip"></div>
+      </div>
+      <div class="stations-grid" id="stations-grid"></div>
+
+      <div class="floor-plan">
+        <div style="font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">
+          Plano Esquemático del Laboratorio (Actualización en Tiempo Real)
+        </div>
+        <svg id="floor-svg" viewBox="0 0 640 175" width="100%" height="150">
+          <rect x="4" y="4" width="632" height="167" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+          <g id="svg-P01"></g>
+          <g id="svg-P02"></g>
+          <g id="svg-P03"></g>
+          <g id="svg-P04"></g>
+          <rect x="468" y="22" width="150" height="130" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+          <text x="543" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">NODO TINYML</text>
+          <text x="543" y="66" text-anchor="middle" font-size="10" fill="#334155">Acelerómetro Sim.</text>
+          <text id="svg-motion-state" x="543" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">--</text>
+          <text id="svg-motion-conf" x="543" y="118" text-anchor="middle" font-size="10" fill="#475569">Conf: --</text>
+          <text x="543" y="140" text-anchor="middle" font-size="9" fill="#64748b">Target: Rev2 (Simulado)</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>Historial de Movimiento (TinyML Edge)</span>
+        <span style="font-size:11px; color:var(--muted);">Últimas 8 detecciones</span>
+      </div>
+      <div class="motion-highlight">
+        <div>
+          <div style="font-size:11px; color:#1d4ed8; font-weight:700;">DETECCIÓN MÁS RECIENTE</div>
+          <div id="motion-banner-state" style="font-size:16px; font-weight:700;">Esperando señal...</div>
+        </div>
+        <div id="motion-banner-meta" style="font-size:11px; color:#334155; text-align:right;">-</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Hora</th>
+            <th>Estado Detectado</th>
+            <th>Conf.</th>
+            <th>ID Evento</th>
+          </tr>
+        </thead>
+        <tbody id="motion-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel bottom-panel">
+    <div class="panel-title">
+      <span>Registro Histórico Consolidado en SQLite (Eventos JSON Edge &rarr; Fog)</span>
+      <span style="font-size:11px; color:var(--muted);">Últimos 12 eventos únicos recibidos</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>event_id</th>
+          <th>Origen</th>
+          <th>Tipo</th>
+          <th>Puesto</th>
+          <th>Resultado</th>
+          <th>Confianza</th>
+          <th>Marca Temporal</th>
+          <th>Simulado</th>
+        </tr>
+      </thead>
+      <tbody id="events-tbody"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const SVG_COORDS = {
+      P01: { x: 20, y: 20 },
+      P02: { x: 240, y: 20 },
+      P03: { x: 20, y: 94 },
+      P04: { x: 240, y: 94 },
+    };
+    const SVG_COLORS = {
+      LIBRE: { fill: "#dcfce7", stroke: "#16a34a", text: "#166534" },
+      OCUPADO: { fill: "#fee2e2", stroke: "#dc2626", text: "#991b1b" },
+      MANTENIMIENTO: { fill: "#fef3c7", stroke: "#d97706", text: "#92400e" },
+      SIN_SENAL: { fill: "#e2e8f0", stroke: "#64748b", text: "#334155" },
+    };
+
+    function renderStationSVG(pid, state, conf) {
+      const g = document.getElementById("svg-" + pid);
+      const pos = SVG_COORDS[pid];
+      const pal = SVG_COLORS[state] || SVG_COLORS.SIN_SENAL;
+      g.innerHTML = `
+        <rect x="${pos.x}" y="${pos.y}" width="200" height="60" rx="7" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="2"/>
+        <text x="${pos.x + 12}" y="${pos.y + 24}" font-size="13" font-weight="800" fill="#0f172a">${pid}</text>
+        <text x="${pos.x + 12}" y="${pos.y + 44}" font-size="12" font-weight="700" fill="${pal.text}">${state}</text>
+        <text x="${pos.x + 188}" y="${pos.y + 44}" text-anchor="end" font-size="10" fill="#475569">${conf ? (conf*100).toFixed(0)+'%' : ''}</text>
+      `;
+    }
+
+    async function refreshDashboard() {
+      try {
+        const [stResp, hiResp] = await Promise.all([
+          fetch("/api/state"),
+          fetch("/api/history?limit=12")
+        ]);
+        const st = await stResp.json();
+        const hi = await hiResp.json();
+
+        document.getElementById("kpi-unique").textContent = st.total_unique_events;
+        document.getElementById("kpi-by-type").textContent = `Visual: ${st.visual_events_count} · Mov.: ${st.motion_events_count}`;
+        document.getElementById("kpi-dups").textContent = st.duplicate_attempts_blocked;
+
+        const c = st.station_counts;
+        document.getElementById("kpi-stations-summary").textContent =
+          `${c.LIBRE}L / ${c.OCUPADO}O / ${c.MANTENIMIENTO}M / ${c.SIN_SENAL}S`;
+        document.getElementById("counts-strip").innerHTML = `
+          <span class="pill pill-LIBRE">LIBRE: ${c.LIBRE}</span>
+          <span class="pill pill-OCUPADO">OCUPADO: ${c.OCUPADO}</span>
+          <span class="pill pill-MANTENIMIENTO">MANTEN.: ${c.MANTENIMIENTO}</span>
+          <span class="pill pill-SIN_SENAL">SIN SEÑAL: ${c.SIN_SENAL}</span>
+        `;
+
+        const grid = document.getElementById("stations-grid");
+        grid.innerHTML = "";
+        for (const pid of ["P01", "P02", "P03", "P04"]) {
+          const info = st.stations[pid];
+          const res = info ? info.result : "SIN_SENAL";
+          const conf = info ? info.confidence : 0.0;
+          const ts = info ? info.timestamp : "Sin reporte";
+          const evShort = info ? info.event_id.slice(0, 8) : "-";
+          grid.innerHTML += `
+            <div class="station-card border-${res}">
+              <div class="station-top">
+                <span class="station-id">${pid}</span>
+                <span class="pill pill-${res}">${res}</span>
+              </div>
+              <div class="meta-line">
+                Confianza: ${(conf * 100).toFixed(1)}% · ID: <span class="mono">${evShort}</span><br/>
+                Actualizado: ${ts}
+              </div>
+            </div>
+          `;
+          renderStationSVG(pid, res, conf);
+        }
+
+        const lm = st.latest_motion;
+        if (lm) {
+          document.getElementById("kpi-motion-latest").textContent = lm.result;
+          document.getElementById("kpi-motion-conf").textContent = `Confianza: ${(lm.confidence * 100).toFixed(1)}% · ${lm.model_version}`;
+          document.getElementById("motion-banner-state").textContent = lm.result;
+          document.getElementById("motion-banner-meta").innerHTML =
+            `Confianza: ${(lm.confidence * 100).toFixed(1)}%<br/>${lm.timestamp}`;
+          document.getElementById("svg-motion-state").textContent = lm.result;
+          document.getElementById("svg-motion-conf").textContent = `Conf: ${(lm.confidence * 100).toFixed(1)}%`;
+        }
+
+        const mTbody = document.getElementById("motion-tbody");
+        mTbody.innerHTML = "";
+        for (const m of hi.motion_history.slice(0, 8)) {
+          mTbody.innerHTML += `
+            <tr>
+              <td>${m.timestamp.slice(11, 19)}</td>
+              <td><strong>${m.result}</strong></td>
+              <td>${(m.confidence * 100).toFixed(1)}%</td>
+              <td class="mono">${m.event_id.slice(0, 12)}...</td>
+            </tr>
+          `;
+        }
+
+        const eTbody = document.getElementById("events-tbody");
+        eTbody.innerHTML = "";
+        for (const ev of hi.recent_events) {
+          eTbody.innerHTML += `
+            <tr>
+              <td class="mono">${ev.event_id.slice(0, 13)}...</td>
+              <td>${ev.source}</td>
+              <td>${ev.event_type}</td>
+              <td>${ev.station_code || "—"}</td>
+              <td><span class="pill pill-${ev.result.replace(/ /g, '_')}">${ev.result}</span></td>
+              <td>${(ev.confidence * 100).toFixed(1)}%</td>
+              <td>${ev.timestamp}</td>
+              <td>${ev.simulated ? "Sí (PC)" : "No"}</td>
+            </tr>
+          `;
+        }
+
+        if (hi.recent_events.length > 0) {
+          document.getElementById("kpi-last-ev").textContent = `Último ACK: ${hi.recent_events[0].timestamp.slice(11, 19)}`;
+        }
+        document.getElementById("last-refresh").textContent = "Última lectura: " + new Date().toLocaleTimeString();
+      } catch (err) {
+        document.getElementById("last-refresh").textContent = "Error al consultar /api/state";
+      }
+    }
+
+    refreshDashboard();
+    setInterval(refreshDashboard, 1000);
+  </script>
+</body>
+</html>

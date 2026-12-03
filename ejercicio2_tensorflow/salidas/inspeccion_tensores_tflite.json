@@ -1,0 +1,80 @@
+{
+  "float32": {
+    "file": "modelo_tarjetas_float32.tflite",
+    "size_bytes": 51580,
+    "size_kib": 50.37,
+    "input_tensor": {
+      "name": "serving_default_rgb_64x64:0",
+      "shape": [
+        1,
+        64,
+        64,
+        3
+      ],
+      "dtype": "float32",
+      "quantization_tuple": [
+        0.0,
+        0
+      ],
+      "scales": [],
+      "zero_points": []
+    },
+    "output_tensor": {
+      "name": "StatefulPartitionedCall_1:0",
+      "shape": [
+        1,
+        3
+      ],
+      "dtype": "float32",
+      "quantization_tuple": [
+        0.0,
+        0
+      ],
+      "scales": [],
+      "zero_points": []
+    }
+  },
+  "int8": {
+    "file": "modelo_tarjetas_int8.tflite",
+    "size_bytes": 19624,
+    "size_kib": 19.16,
+    "input_tensor": {
+      "name": "serving_default_rgb_64x64:0",
+      "shape": [
+        1,
+        64,
+        64,
+        3
+      ],
+      "dtype": "int8",
+      "quantization_tuple": [
+        0.003921568859368563,
+        -128
+      ],
+      "scales": [
+        0.003921568859368563
+      ],
+      "zero_points": [
+        -128
+      ]
+    },
+    "output_tensor": {
+      "name": "StatefulPartitionedCall_1:0",
+      "shape": [
+        1,
+        3
+      ],
+      "dtype": "int8",
+      "quantization_tuple": [
+        0.00390625,
+        -128
+      ],
+      "scales": [
+        0.00390625
+      ],
+      "zero_points": [
+        -128
+      ]
+    }
+  }
+}

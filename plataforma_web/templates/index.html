@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEMANA 16 – AI VISION &amp; TINYML LAB</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+  <link href="/static/css/app.css" rel="stylesheet" />
+</head>
+<body>
+<div class="app-shell">
+  <!-- MENÚ LATERAL -->
+  <aside id="sidebar" class="sidebar">
+    <div class="brand-box">
+      <div class="brand-icon"><i class="bi bi-cpu-fill"></i></div>
+      <div>
+        <div class="brand-title">SEMANA 16</div>
+        <div class="brand-sub">AI VISION &amp; TINYML LAB</div>
+      </div>
+    </div>
+
+    <div class="nav-section-label">Principal</div>
+    <a class="nav-link active" data-target="overview"><i class="bi bi-grid-1x2-fill"></i> Panel Principal</a>
+
+    <div class="nav-section-label">Módulos de Laboratorio</div>
+    <a class="nav-link" data-target="ej1"><i class="bi bi-camera-fill"></i> Ejercicio 1 · OpenCV</a>
+    <a class="nav-link" data-target="ej2"><i class="bi bi-diagram-3-fill"></i> Ejercicio 2 · TensorFlow</a>
+    <a class="nav-link" data-target="ej3"><i class="bi bi-activity"></i> Ejercicio 3 · TinyML</a>
+    <a class="nav-link" data-target="ej4"><i class="bi bi-hdd-network-fill"></i> Ejercicio 4 · Edge &amp; Fog</a>
+
+    <div class="nav-section-label">Validación y Entrega</div>
+    <a class="nav-link" data-target="tests"><i class="bi bi-shield-check"></i> Centro de Pruebas</a>
+    <a class="nav-link" data-target="deliverables"><i class="bi bi-cloud-arrow-down-fill"></i> Informes y Entregables</a>
+
+    <div class="sidebar-footer">
+      <div class="fw-semibold text-light mb-1"><i class="bi bi-pc-display me-1 text-info"></i> Modo Fase 3 (PC Local)</div>
+      <div>Ejecución conectada con OpenCV, TensorFlow, LiteRT y SQLite.</div>
+      <div class="mt-1 text-warning">Hardware Arduino: Simulación PC</div>
+    </div>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="main-content">
+    <header class="topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button id="btn-toggle-sidebar" class="btn btn-outline-secondary btn-sm d-lg-none">
+          <i class="bi bi-list"></i>
+        </button>
+        <div>
+          <h5 id="topbar-title" class="mb-0 fw-bold">Panel Principal</h5>
+          <small class="text-secondary">Plataforma interactiva de Visión por Computadora, TinyML y Edge–Fog</small>
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <span id="top-fog-badge" class="badge text-bg-secondary"><i class="bi bi-circle-fill me-1"></i> Fog: Consultando...</span>
+        <span class="badge bg-primary-subtle text-info border border-primary">Datos Sintéticos / PC</span>
+        <button id="btn-refresh-global" class="btn btn-sm btn-outline-info">
+          <i class="bi bi-arrow-clockwise me-1"></i>Actualizar
+        </button>
+      </div>
+    </header>
+
+    <main class="page-body">
+      <!-- BARRA GLOBAL DE PROGRESO DE TRABAJOS -->
+      <div id="global-job-card" class="panel-card mb-4 d-none border-info">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <div>
+            <span class="spinner-border spinner-border-sm text-info me-2" id="job-spinner"></span>
+            <strong id="job-title">Ejecutando tarea en segundo plano...</strong>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <span id="job-pct" class="badge text-bg-info">0%</span>
+            <button type="button" class="btn-close btn-close-white btn-sm" onclick="document.getElementById('global-job-card').classList.add('d-none')" aria-label="Cerrar"></button>
+          </div>
+        </div>
+        <div class="progress mb-2" style="height: 8px;">
+          <div id="job-bar" class="progress-bar progress-bar-striped progress-bar-animated bg-info" style="width: 0%;"></div>
+        </div>
+        <div id="job-logs" class="console-box"></div>
+      </div>
+
+      <!-- 1. PANEL PRINCIPAL -->
+      <section id="sec-overview" class="section-view active">
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-xl-3">
+            <div class="kpi-card">
+              <div class="d-flex justify-content-between">
+                <span class="kpi-label">Ejercicios Totales</span>
+                <div class="kpi-icon bg-primary-subtle text-primary"><i class="bi bi-layers-fill"></i></div>
+              </div>
+              <div class="kpi-value" id="ov-exercises">4</div>
+              <small class="text-secondary" id="ov-executed-sub">Ejecutados: 0</small>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="kpi-card">
+              <div class="d-flex justify-content-between">
+                <span class="kpi-label">Modelos Entrenados</span>
+                <div class="kpi-icon bg-info-subtle text-info"><i class="bi bi-cpu"></i></div>
+              </div>
+              <div class="kpi-value" id="ov-models">0/4</div>
+              <small class="text-secondary" id="ov-models-sub">Keras · float32 · INT8 · TinyML</small>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="kpi-card">
+              <div class="d-flex justify-content-between">
+                <span class="kpi-label">Imágenes de Prueba</span>
+                <div class="kpi-icon bg-warning-subtle text-warning"><i class="bi bi-images"></i></div>
+              </div>
+              <div class="kpi-value" id="ov-images">0</div>
+              <small class="text-secondary" id="ov-images-sub">Escenas + recortes</small>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="kpi-card">
+              <div class="d-flex justify-content-between">
+                <span class="kpi-label">Precisión Media (Sint.)</span>
+                <div class="kpi-icon bg-success-subtle text-success"><i class="bi bi-bullseye"></i></div>
+              </div>
+              <div class="kpi-value" id="ov-accuracy">0%</div>
+              <small class="text-secondary" id="ov-classifications">Clasificaciones: 0</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-lg-8">
+            <div class="panel-card h-100">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h6 class="fw-bold mb-0"><i class="bi bi-bar-chart-fill text-info me-2"></i>Desempeño por Módulo (Ejecución PC / Datos Sintéticos)</h6>
+                <span class="badge text-bg-dark border border-secondary">Plotly Interactivo</span>
+              </div>
+              <div id="plot-overview-acc" style="height: 290px;"></div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="panel-card h-100">
+              <h6 class="fw-bold mb-3"><i class="bi bi-hdd-rack-fill text-info me-2"></i>Estado Edge–Fog y Modelos</h6>
+              <ul class="list-group list-group-flush bg-transparent mb-3" id="ov-status-list"></ul>
+              <h6 class="fw-bold mb-2">Accesos Directos</h6>
+              <div class="row g-2">
+                <div class="col-6"><button class="btn btn-outline-primary btn-sm w-100 shortcut-btn" data-target="ej1"><i class="bi bi-camera me-1"></i>Ej. 1 OpenCV</button></div>
+                <div class="col-6"><button class="btn btn-outline-info btn-sm w-100 shortcut-btn" data-target="ej2"><i class="bi bi-diagram-3 me-1"></i>Ej. 2 TensorFlow</button></div>
+                <div class="col-6"><button class="btn btn-outline-warning btn-sm w-100 shortcut-btn" data-target="ej3"><i class="bi bi-activity me-1"></i>Ej. 3 TinyML</button></div>
+                <div class="col-6"><button class="btn btn-outline-success btn-sm w-100 shortcut-btn" data-target="ej4"><i class="bi bi-hdd-network me-1"></i>Ej. 4 Edge-Fog</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h6 class="fw-bold mb-3"><i class="bi bi-clock-history text-info me-2"></i>Actividad Reciente de la Plataforma</h6>
+          <div class="table-responsive">
+            <table class="table table-sm table-dark-custom">
+              <thead><tr><th>Hora</th><th>Módulo</th><th>Acción</th><th>Estado</th><th>Detalle</th></tr></thead>
+              <tbody id="ov-activity-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. EJERCICIO 1 - OPENCV -->
+      <section id="sec-ej1" class="section-view">
+        <div class="panel-card mb-3">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+              <label class="form-label small fw-semibold">Escena de prueba o imagen cargada</label>
+              <select id="ej1-scene-select" class="form-select form-select-sm"></select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-semibold">Cargar imagen desde tu computadora</label>
+              <div class="input-group input-group-sm">
+                <input type="file" id="ej1-file-input" class="form-control" accept=".png,.jpg,.jpeg,.bmp,.webp" />
+                <button id="btn-ej1-upload" class="btn btn-outline-info">Subir</button>
+              </div>
+            </div>
+            <div class="col-md-4 d-flex gap-2 flex-wrap">
+              <button id="btn-ej1-generate" class="btn btn-outline-warning btn-sm"><i class="bi bi-magic me-1"></i>Generar Sintéticas</button>
+              <button id="btn-ej1-run" class="btn btn-primary btn-sm fw-bold"><i class="bi bi-play-fill me-1"></i>REALIZAR PRUEBA</button>
+              <a id="btn-ej1-csv" href="/api/download/ej1_detail_csv" class="btn btn-outline-success btn-sm"><i class="bi bi-filetype-csv me-1"></i>CSV</a>
+            </div>
+          </div>
+          <div class="mt-3 d-flex align-items-center gap-3 flex-wrap">
+            <span class="small text-secondary fw-semibold">Puestos a evaluar:</span>
+            <label class="form-check-label small"><input type="checkbox" class="form-check-input ej1-station-chk me-1" value="P01" checked> P01</label>
+            <label class="form-check-label small"><input type="checkbox" class="form-check-input ej1-station-chk me-1" value="P02" checked> P02</label>
+            <label class="form-check-label small"><input type="checkbox" class="form-check-input ej1-station-chk me-1" value="P03" checked> P03</label>
+            <label class="form-check-label small"><input type="checkbox" class="form-check-input ej1-station-chk me-1" value="P04" checked> P04</label>
+            <span id="ej1-acc-badge" class="ms-auto badge text-bg-dark border border-info fs-6">Config A: --% | Config B: --%</span>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-lg-6">
+            <div class="panel-card h-100">
+              <h6 class="fw-bold mb-2">Imagen Original</h6>
+              <div class="preview-frame"><img id="ej1-img-orig" src="/api/preview-image/ej1_synth/oblicua_01.png" alt="Original" /></div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="panel-card h-100">
+              <h6 class="fw-bold mb-2">Imagen Procesada y Rectificada (Rectángulos sobre tarjetas)</h6>
+              <div class="preview-frame"><img id="ej1-img-proc" src="/api/preview-image/ej1_annotated/rotulada_oblicua_01.png" alt="Procesada" /></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-lg-5">
+            <div class="panel-card h-100">
+              <h6 class="fw-bold mb-2">Comparación Config. A vs Config. B</h6>
+              <div id="plot-ej1-comp" style="height: 280px;"></div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="panel-card h-100">
+              <h6 class="fw-bold mb-2">Resultados por Puesto (LIBRE / OCUPADO / MANTENIMIENTO / SIN_SENAL)</h6>
+              <div class="table-responsive" style="max-height: 290px;">
+                <table class="table table-sm table-dark-custom">
+                  <thead><tr><th>Archivo</th><th>Puesto</th><th>Esperado</th><th>Config. A</th><th>Config. B</th></tr></thead>
+                  <tbody id="ej1-results-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. EJERCICIO 2 - TENSORFLOW -->
+      <section id="sec-ej2" class="section-view">
+        <div class="sim-alert-banner mb-3">
+          <i class="bi bi-info-circle-fill"></i>
+          <span>Dataset sintético en 4 sesiones (S1+S2 Train, S3 Val, S4 Test) con control anti-fuga SHA-256. Métricas no representan validación física de laboratorio.</span>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-lg-7">
+            <div class="panel-card h-100">
+              <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                <h6 class="fw-bold mb-0">Conjunto de Imágenes por Clase (<span id="ej2-total-imgs">0</span> recortes)</h6>
+                <div class="d-flex gap-2">
+                  <button id="btn-ej2-train" class="btn btn-primary btn-sm fw-bold"><i class="bi bi-play-circle me-1"></i>ENTRENAR MODELO</button>
+                  <button id="btn-ej2-convert" class="btn btn-info btn-sm fw-bold text-dark"><i class="bi bi-lightning-charge-fill me-1"></i>CONVERTIR A TFLITE</button>
+                </div>
+              </div>
+              <div id="ej2-class-counts" class="d-flex gap-2 mb-3 flex-wrap"></div>
+              <div id="ej2-samples-gallery" class="d-flex gap-2 flex-wrap"></div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="panel-card h-100">
+              <h6 class="fw-bold mb-2"><i class="bi bi-magic text-info me-1"></i>PROBAR CLASIFICADOR (3 Clases)</h6>
+              <div class="input-group input-group-sm mb-2">
+                <input type="file" id="ej2-file-input" class="form-control" accept=".png,.jpg,.jpeg,.bmp,.webp" />
+                <button id="btn-ej2-predict-upload" class="btn btn-success fw-bold">PROBAR CLASIFICADOR</button>
+              </div>
+              <div class="small text-secondary mb-2">O haz clic en cualquier recorte de muestra a la izquierda para clasificarlo en vivo con Keras, TFLite float32 y TFLite INT8.</div>
+              <div id="ej2-predict-output" class="p-2 rounded bg-dark border border-secondary small">
+                Esperando imagen de prueba...
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-lg-4"><div class="panel-card"><h6 class="fw-bold mb-1">Curva de Precisión</h6><div id="plot-ej2-acc" style="height:260px;"></div></div></div>
+          <div class="col-lg-4"><div class="panel-card"><h6 class="fw-bold mb-1">Curva de Pérdida</h6><div id="plot-ej2-loss" style="height:260px;"></div></div></div>
+          <div class="col-lg-4">
+            <div class="panel-card">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <h6 class="fw-bold mb-0">Matriz de Confusión</h6>
+                <select id="ej2-cm-select" class="form-select form-select-sm w-auto">
+                  <option value="tflite_int8">TFLite INT8</option>
+                  <option value="tflite_float32">TFLite float32</option>
+                  <option value="keras">Keras (.keras)</option>
+                </select>
+              </div>
+              <div id="plot-ej2-cm" style="height:260px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h6 class="fw-bold mb-2">Comparación de Modelos (Keras vs TFLite float32 vs TFLite INT8)</h6>
+          <div class="table-responsive">
+            <table class="table table-sm table-dark-custom">
+              <thead><tr><th>Versión</th><th>Tipo</th><th>Tamaño (KiB)</th><th>Precisión (Sint.)</th><th>Inferencia Media (ms)</th><th>Presupuesto &le;256 KiB / &le;100 ms</th></tr></thead>
+              <tbody id="ej2-comp-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. EJERCICIO 3 - TINYML -->
+      <section id="sec-ej3" class="section-view">
+        <div class="sim-alert-banner mb-3">
+          <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+          <div>
+            <div>SIMULACIÓN EN COMPUTADORA – ARDUINO FÍSICO NO CONECTADO</div>
+            <small class="fw-normal">Placa objetivo de desarrollo: Arduino Nano 33 BLE Sense Rev2 (nRF52840, BMI270). Compilación real, RAM y Flash pendientes hasta contar con placa física.</small>
+          </div>
+        </div>
+
+        <div class="panel-card mb-3 d-flex flex-wrap gap-2 justify-content-between align-items-center">
+          <div class="d-flex gap-2 flex-wrap">
+            <button id="btn-ej3-generate" class="btn btn-outline-warning btn-sm"><i class="bi bi-soundwave me-1"></i>Generar Señales X/Y/Z</button>
+            <button id="btn-ej3-train" class="btn btn-primary btn-sm fw-bold"><i class="bi bi-cpu me-1"></i>Ejecutar Entrenamiento TinyML</button>
+            <button id="btn-ej3-auto" class="btn btn-success btn-sm fw-bold"><i class="bi bi-play-circle-fill me-1"></i>Prueba Automática en Vivo</button>
+            <button id="btn-ej3-auto-stop" class="btn btn-outline-danger btn-sm d-none"><i class="bi bi-stop-circle me-1"></i>Detener Prueba</button>
+          </div>
+          <div class="d-flex gap-2 flex-wrap">
+            <a href="/api/download/ej3_csv" class="btn btn-outline-info btn-sm"><i class="bi bi-filetype-csv me-1"></i>CSV</a>
+            <a href="/api/download/ej3_tflite" class="btn btn-outline-info btn-sm"><i class="bi bi-file-binary me-1"></i>.tflite</a>
+            <a href="/api/download/ej3_header" class="btn btn-outline-info btn-sm"><i class="bi bi-file-code me-1"></i>modelo.h</a>
+            <a href="/api/download/ej3_ino" class="btn btn-outline-success btn-sm"><i class="bi bi-file-earmark-code me-1"></i>movimiento.ino</a>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-lg-5">
+            <div class="panel-card h-100 d-flex flex-column justify-content-between">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h6 class="fw-bold mb-0"><i class="bi bi-box text-info me-1"></i>Simulador 3D de Movimiento Real (X, Y, Z)</h6>
+                <span id="ej3-auto-badge" class="badge text-bg-secondary">En espera</span>
+              </div>
+              <div class="preview-frame mb-2" style="min-height: 225px;">
+                <canvas id="ej3-board-canvas" width="440" height="220" style="width:100%;max-width:440px;height:auto;"></canvas>
+              </div>
+              <div class="d-flex justify-content-between small text-secondary mb-2 flex-wrap gap-1" id="ej3-telemetry-line">
+                <span>Pitch: <strong>0.0°</strong></span>
+                <span>Roll: <strong>0.0°</strong></span>
+                <span>|a|: <strong>1.00 g</strong></span>
+                <span>Muestra: <strong>0/50</strong></span>
+              </div>
+              <div id="ej3-auto-score" class="p-2 rounded bg-dark border border-secondary small">
+                Pulsa <strong>Prueba Automática en Vivo</strong> para recorrer los 3 estados con animación física 3D en tiempo real.
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="panel-card h-100">
+              <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                <h6 class="fw-bold mb-0">Señales del Acelerómetro (Ejes X, Y, Z – 50 Hz, 1.0 s)</h6>
+                <div class="d-flex gap-2 align-items-center">
+                  <select id="ej3-window-select" class="form-select form-select-sm w-auto"></select>
+                  <button id="btn-ej3-predict" class="btn btn-success btn-sm">Predecir Ventana</button>
+                </div>
+              </div>
+              <div id="plot-ej3-xyz" style="height:265px;"></div>
+              <div id="ej3-pred-box" class="mt-2 p-2 rounded bg-dark border border-secondary small">Selecciona una ventana de sesion_4 y pulsa Predecir Ventana.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-lg-4">
+            <div class="panel-card h-100">
+              <h6 class="fw-bold mb-2">Matriz de Confusión (TinyML INT8)</h6>
+              <div id="plot-ej3-cm" style="height:250px;"></div>
+              <div id="ej3-summary-meta" class="small text-secondary mt-2"></div>
+            </div>
+          </div>
+          <div class="col-lg-8">
+            <div class="panel-card h-100">
+              <h6 class="fw-bold mb-2">Ventanas de Prueba (sesion_4)</h6>
+              <div class="table-responsive" style="max-height:260px;">
+                <table class="table table-sm table-dark-custom">
+                  <thead><tr><th>Ventana</th><th>Real (Sintético)</th><th>Predicho TFLite INT8</th><th>Confianza</th><th>Latencia PC (ms)</th><th>Acierto</th></tr></thead>
+                  <tbody id="ej3-preds-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. EJERCICIO 4 - EDGE Y FOG -->
+      <section id="sec-ej4" class="section-view">
+        <div class="panel-card mb-3">
+          <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-2">
+            <div class="d-flex gap-2 flex-wrap">
+              <button id="btn-ej4-fog-start" class="btn btn-outline-success btn-sm"><i class="bi bi-play-fill"></i> Iniciar Servidor Fog</button>
+              <button id="btn-ej4-fog-stop" class="btn btn-outline-secondary btn-sm">Detener Fog</button>
+              <button id="btn-ej4-vis-start" class="btn btn-outline-info btn-sm"><i class="bi bi-camera-video"></i> Iniciar Edge Visual</button>
+              <button id="btn-ej4-vis-stop" class="btn btn-outline-secondary btn-sm">Detener Visual</button>
+              <button id="btn-ej4-mot-start" class="btn btn-outline-warning btn-sm"><i class="bi bi-activity"></i> Iniciar Edge Mov.</button>
+              <button id="btn-ej4-mot-stop" class="btn btn-outline-secondary btn-sm">Detener Mov.</button>
+              <button id="btn-ej4-stop-all" class="btn btn-outline-danger btn-sm"><i class="bi bi-stop-circle"></i> Detener Todos</button>
+            </div>
+            <button id="btn-ej4-full-test" class="btn btn-primary btn-sm fw-bold"><i class="bi bi-rocket-takeoff me-1"></i>EJECUTAR PRUEBA COMPLETA</button>
+          </div>
+          <hr class="border-secondary my-2" />
+          <div class="d-flex flex-wrap gap-2 align-items-center">
+            <button id="btn-ej4-gen-ev" class="btn btn-info btn-sm text-dark fw-semibold"><i class="bi bi-plus-circle me-1"></i>Generar Eventos</button>
+            <button id="btn-ej4-outage" class="btn btn-danger btn-sm"><i class="bi bi-wifi-off me-1"></i>Simular Interrupción 30 s</button>
+            <button id="btn-ej4-restore" class="btn btn-success btn-sm"><i class="bi bi-wifi me-1"></i>Restablecer Conexión</button>
+            <button id="btn-ej4-dedup" class="btn btn-outline-warning btn-sm"><i class="bi bi-files me-1"></i>Reenviar y Comprobar Duplicados</button>
+            <span id="ej4-outage-pill" class="ms-auto badge text-bg-dark border border-secondary">Enlace: Normal</span>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-3"><div class="kpi-card"><div class="kpi-label">Servidor Fog</div><div class="kpi-value fs-5" id="ej4-fog-st">-</div><small class="text-secondary" id="ej4-fog-url">Puerto 8096</small></div></div>
+          <div class="col-md-3"><div class="kpi-card"><div class="kpi-label">Nodos Edge</div><div class="kpi-value fs-6" id="ej4-nodes-st">-</div><small class="text-secondary" id="ej4-queues-pend">Pendientes: 0</small></div></div>
+          <div class="col-md-3"><div class="kpi-card"><div class="kpi-label">Únicos / Duplicados</div><div class="kpi-value fs-5" id="ej4-uniques">0 / 0</div><small class="text-secondary" id="ej4-dedup-res">Integridad SQLite</small></div></div>
+          <div class="col-md-3"><div class="kpi-card"><div class="kpi-label">Latencia Media ACK</div><div class="kpi-value fs-5" id="ej4-latency">0 ms</div><small class="text-secondary" id="ej4-recovery-ms">Última recuperación: -</small></div></div>
+        </div>
+
+        <div class="panel-card mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+            <h6 class="fw-bold mb-0"><i class="bi bi-broadcast text-info me-2"></i>Simulación Animada en Tiempo Real: Flujo Edge &rarr; Fog &rarr; SQLite</h6>
+            <div class="d-flex gap-2 small">
+              <span class="badge bg-success-subtle text-success border border-success">Paquete válido + ACK</span>
+              <span class="badge bg-warning-subtle text-warning border border-warning">Cola local / Duplicado bloqueado</span>
+              <span class="badge bg-danger-subtle text-danger border border-danger">Corte de enlace</span>
+            </div>
+          </div>
+          <div class="preview-frame" style="min-height: 250px; padding: 6px;">
+            <canvas id="ej4-flow-canvas" width="1120" height="290" style="width:100%;max-width:1120px;height:auto;"></canvas>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-lg-5">
+            <div class="panel-card h-100">
+              <h6 class="fw-bold mb-2">Estado Actual de Puestos (P01 – P04) + Último Movimiento</h6>
+              <div class="row g-2 mb-3" id="ej4-stations-grid"></div>
+              <h6 class="fw-bold mb-1">Último Evento JSON Recibido</h6>
+              <pre id="ej4-json-preview" class="json-box">{}</pre>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="panel-card h-100">
+              <h6 class="fw-bold mb-2">Gráfica de Latencia de Comunicación Envío &rarr; ACK (ms)</h6>
+              <div id="plot-ej4-latency" style="height: 310px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h6 class="fw-bold mb-2">Historial Consolidado en SQLite (Identificadores Únicos)</h6>
+          <div class="table-responsive" style="max-height:240px;">
+            <table class="table table-sm table-dark-custom">
+              <thead><tr><th>event_id</th><th>Origen</th><th>Tipo</th><th>Puesto</th><th>Resultado</th><th>Confianza</th><th>Timestamp</th></tr></thead>
+              <tbody id="ej4-history-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. CENTRO DE PRUEBAS Y VALIDACIÓN -->
+      <section id="sec-tests" class="section-view">
+        <div class="panel-card mb-3 d-flex flex-wrap gap-2 justify-content-between align-items-center">
+          <div>
+            <h6 class="fw-bold mb-0">CENTRO DE PRUEBAS Y VALIDACIÓN</h6>
+            <small class="text-secondary">Solo se marcan como aprobadas las pruebas ejecutadas realmente en PC.</small>
+          </div>
+          <div class="d-flex gap-2 flex-wrap">
+            <button id="btn-tests-run-all" class="btn btn-primary btn-sm fw-bold"><i class="bi bi-play-fill me-1"></i>Ejecutar Todas las Pruebas</button>
+            <button id="btn-tests-export" class="btn btn-outline-success btn-sm"><i class="bi bi-download me-1"></i>Exportar Reporte CSV / JSON</button>
+            <a href="/api/download/tests_report_csv" class="btn btn-outline-info btn-sm">CSV</a>
+            <a href="/api/download/tests_report_json" class="btn btn-outline-info btn-sm">JSON</a>
+          </div>
+        </div>
+
+        <div class="panel-card mb-3">
+          <h6 class="fw-bold mb-2">Estado de Ejecución por Ejercicio</h6>
+          <div class="table-responsive">
+            <table class="table table-sm table-dark-custom">
+              <thead><tr><th>Ejercicio</th><th>Estado</th><th>Ejecutado</th><th>Controles</th><th>Resumen / Errores</th><th>Acción</th></tr></thead>
+              <tbody id="tests-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <div class="panel-card h-100">
+              <h6 class="fw-bold mb-2">Verificación de Archivos Generados (<span id="files-ok-badge">0/0</span>)</h6>
+              <div class="table-responsive" style="max-height:280px;">
+                <table class="table table-sm table-dark-custom">
+                  <thead><tr><th>Archivo</th><th>Estado</th><th>Tamaño (KB)</th></tr></thead>
+                  <tbody id="files-check-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="panel-card h-100">
+              <h6 class="fw-bold mb-2">Registro de Trabajos y Actividades</h6>
+              <div id="tests-activity-log" class="console-box" style="max-height:280px;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. INFORMES Y ENTREGABLES -->
+      <section id="sec-deliverables" class="section-view">
+        <div class="panel-card mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div>
+            <h6 class="fw-bold mb-0">INFORMES Y ENTREGABLES</h6>
+            <small class="text-secondary">Generación y descarga segura de documentos, modelos, código fuente y evidencias.</small>
+          </div>
+          <button id="btn-deliv-regen" class="btn btn-info btn-sm text-dark fw-bold">
+            <i class="bi bi-arrow-repeat me-1"></i>Regenerar Word y PowerPoint
+          </button>
+        </div>
+
+        <div class="row g-3" id="deliverables-grid"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- CONTENEDOR DE NOTIFICACIONES TOAST -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>

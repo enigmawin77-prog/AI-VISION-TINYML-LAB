@@ -1,0 +1,25 @@
+{
+  "train_sessions": [
+    "sesion_1",
+    "sesion_2"
+  ],
+  "val_sessions": [
+    "sesion_3"
+  ],
+  "test_sessions": [
+    "sesion_4"
+  ],
+  "session_overlap_train_val": 0,
+  "session_overlap_train_test": 0,
+  "session_overlap_val_test": 0,
+  "path_overlap_any": 0,
+  "sha256_overlap_train_val": 0,
+  "sha256_overlap_train_test": 0,
+  "sha256_overlap_val_test": 0,
+  "counts_per_split": {
+    "train": 240,
+    "val": 120,
+    "test": 120
+  },
+  "leakage_free_verified": true
+}

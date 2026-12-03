@@ -1,0 +1,13 @@
+archivo,categoria,rectificacion_ok,aciertos_config_a_de_4,aciertos_config_b_de_4,total_libre_b,total_ocupado_b,total_mantenimiento_b,total_sin_senal_b
+frontal_01.png,frontal,True,4,4,2,1,1,0
+frontal_02.png,frontal,True,4,4,1,2,1,0
+frontal_03.png,frontal,True,4,4,2,0,1,1
+frontal_04.png,frontal,True,4,4,1,2,1,0
+oblicua_01.png,oblicua,True,3,4,2,1,1,0
+oblicua_02.png,oblicua,True,3,4,1,1,1,1
+oblicua_03.png,oblicua,True,2,4,1,1,2,0
+oblicua_04.png,oblicua,True,4,4,2,1,0,1
+iluminacion_01.png,iluminacion,True,0,4,1,2,1,0
+iluminacion_02.png,iluminacion,True,4,4,2,1,1,0
+iluminacion_03.png,iluminacion,True,4,4,1,1,1,1
+iluminacion_04.png,iluminacion,True,4,4,1,1,1,1

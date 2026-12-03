@@ -1,0 +1,7 @@
+archivo,clase_real_sintetica,pred_keras,conf_keras,pred_tflite_float32,conf_tflite_float32,pred_tflite_int8,conf_tflite_int8
+sint_sesion_4_libre_001.png,LIBRE,LIBRE,0.9403,LIBRE,0.9403,LIBRE,0.9375
+sint_sesion_4_libre_016.png,LIBRE,LIBRE,0.8446,LIBRE,0.8446,LIBRE,0.832
+sint_sesion_4_ocupado_001.png,OCUPADO,OCUPADO,0.9988,OCUPADO,0.9988,OCUPADO,0.9961
+sint_sesion_4_ocupado_016.png,OCUPADO,OCUPADO,0.9999,OCUPADO,0.9999,OCUPADO,0.9961
+sint_sesion_4_mantenimiento_001.png,MANTENIMIENTO,MANTENIMIENTO,0.9731,MANTENIMIENTO,0.9731,MANTENIMIENTO,0.9727
+sint_sesion_4_mantenimiento_026.png,MANTENIMIENTO,OCUPADO,0.6918,OCUPADO,0.6918,OCUPADO,0.6953

@@ -1,0 +1,4 @@
+version_modelo,precision_datos,tamano_kib,aciertos_pct_sintetico,inferencia_media_ms,inferencia_p95_ms,cumple_presupuesto_256kib_100ms
+TensorFlow / Keras (.keras),float32,185.55,95.83,80.9012,110.6609,True
+LiteRT / TFLite float32 (.tflite),float32,50.37,95.83,0.2442,0.4557,True
+LiteRT / TFLite INT8 (.tflite),int8,19.16,95.83,0.3867,0.6355,True

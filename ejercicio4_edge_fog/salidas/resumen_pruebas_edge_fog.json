@@ -1,0 +1,21 @@
+{
+  "mode": "SIMULACION_PC_PROCESOS_INDEPENDIENTES",
+  "total_events_generated": 32,
+  "visual_events_generated": 18,
+  "motion_events_generated": 14,
+  "unique_event_ids_in_fog_sqlite": 32,
+  "duplicate_attempts_blocked": 3,
+  "outage_duration_s": 31.01,
+  "queued_during_outage": 18,
+  "recovery_drain_ms": 1376.38,
+  "mean_send_to_ack_ms": 14.943,
+  "p95_send_to_ack_ms": 25.345,
+  "max_send_to_ack_ms": 27.742,
+  "final_station_states": {
+    "P01": "LIBRE",
+    "P02": "MANTENIMIENTO",
+    "P03": "OCUPADO",
+    "P04": "LIBRE"
+  },
+  "latest_motion_state": "Inclinacion sostenida"
+}

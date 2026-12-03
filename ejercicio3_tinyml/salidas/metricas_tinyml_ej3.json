@@ -1,0 +1,103 @@
+{
+  "data_origin": "SINTETICO_GENERADO_PC",
+  "target_board_reference": "Arduino Nano 33 BLE Sense Rev2 (seleccion de desarrollo, NO probada fisicamente)",
+  "mcu": "Nordic nRF52840 (ARM Cortex-M4F @ 64 MHz)",
+  "mcu_ram_spec_kb": 256,
+  "mcu_flash_spec_kb": 1024,
+  "imu_sensor_rev2": "Bosch BMI270 + BMM150 (Libreria: Arduino_BMI270_BMM150)",
+  "sampling_rate_hz": 50,
+  "window_duration_s": 1.0,
+  "window_shape": [
+    50,
+    3
+  ],
+  "model_params": 1799,
+  "tflite_file": "movimiento.tflite",
+  "tflite_size_bytes": 8696,
+  "tflite_size_kib": 8.49,
+  "tflite_ops": [
+    "CONV_2D",
+    "DELEGATE",
+    "FULLY_CONNECTED",
+    "MAX_POOL_2D",
+    "MEAN",
+    "PACK",
+    "RESHAPE",
+    "SHAPE",
+    "SOFTMAX",
+    "STRIDED_SLICE"
+  ],
+  "input_quantization": {
+    "scale": 0.010653371922671795,
+    "zero_point": -21,
+    "dtype": "int8"
+  },
+  "output_quantization": {
+    "scale": 0.00390625,
+    "zero_point": -128,
+    "dtype": "int8"
+  },
+  "pc_evaluation_equipment": "Windows-11-10.0.26200-SP0 | CPU: Intel64 Family 6 Model 158 Stepping 9, GenuineIntel | Python 3.14.7",
+  "test_windows_count": 90,
+  "test_accuracy_pct_synthetic": 94.44,
+  "pc_mean_inference_ms": 0.011,
+  "pc_p95_inference_ms": 0.012,
+  "physical_compilation_status": "PENDIENTE (sin placa Arduino fisica; no se reporta RAM/Flash compilada real)",
+  "confusion_matrix": {
+    "labels": [
+      "Reposo horizontal",
+      "Inclinacion sostenida",
+      "Oscilacion"
+    ],
+    "matrix": [
+      [
+        30,
+        0,
+        0
+      ],
+      [
+        0,
+        26,
+        4
+      ],
+      [
+        0,
+        1,
+        29
+      ]
+    ]
+  },
+  "classification_report": {
+    "Reposo horizontal": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 30.0
+    },
+    "Inclinacion sostenida": {
+      "precision": 0.9629629629629629,
+      "recall": 0.8666666666666667,
+      "f1-score": 0.9122807017543859,
+      "support": 30.0
+    },
+    "Oscilacion": {
+      "precision": 0.8787878787878788,
+      "recall": 0.9666666666666667,
+      "f1-score": 0.9206349206349206,
+      "support": 30.0
+    },
+    "accuracy": 0.9444444444444444,
+    "macro avg": {
+      "precision": 0.9472502805836139,
+      "recall": 0.9444444444444445,
+      "f1-score": 0.9443052074631022,
+      "support": 90.0
+    },
+    "weighted avg": {
+      "precision": 0.9472502805836138,
+      "recall": 0.9444444444444444,
+      "f1-score": 0.9443052074631022,
+      "support": 90.0
+    }
+  }
+}

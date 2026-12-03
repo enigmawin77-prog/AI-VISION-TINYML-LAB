@@ -1,0 +1,18 @@
+=== EJERCICIO 1: INSPECCION VISUAL CON OPENCV (DATOS SINTETICOS) ===
+Python: 3.14.7 | OpenCV: 5.0.0
+Configuracion A (Baseline): 40/48 (83.33%)
+Configuracion B (Avanzada): 48/48 (100.00%)
+Desglose por categoria:
+  - frontal     : Config A = 16/16 | Config B = 16/16
+  - oblicua     : Config A = 12/16 | Config B = 16/16
+  - iluminacion : Config A = 12/16 | Config B = 16/16
+Errores Config A (8 casos):
+  * oblicua_01.png [P04]: esperado=LIBRE, det_A=SIN_SENAL
+  * oblicua_02.png [P03]: esperado=LIBRE, det_A=SIN_SENAL
+  * oblicua_03.png [P01]: esperado=MANTENIMIENTO, det_A=SIN_SENAL
+  * oblicua_03.png [P02]: esperado=LIBRE, det_A=SIN_SENAL
+  * iluminacion_01.png [P01]: esperado=OCUPADO, det_A=SIN_SENAL
+  * iluminacion_01.png [P02]: esperado=LIBRE, det_A=SIN_SENAL
+  * iluminacion_01.png [P03]: esperado=MANTENIMIENTO, det_A=SIN_SENAL
+  * iluminacion_01.png [P04]: esperado=OCUPADO, det_A=SIN_SENAL
+Escenas rotuladas guardadas en: C:\Users\Lab301pc03\Downloads\TAREA9\SEMANA_16_VISION_COMPUTADORA_TINYML\ejercicio1_opencv\salidas\escenas_rotuladas

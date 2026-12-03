@@ -1,0 +1,91 @@
+window_id,real_sintetico,predicho_tflite_int8,confianza,inferencia_pc_ms,acierto
+WIN_0271,Reposo horizontal,Reposo horizontal,0.9961,0.0182,1
+WIN_0272,Reposo horizontal,Reposo horizontal,0.9961,0.0301,1
+WIN_0273,Reposo horizontal,Reposo horizontal,0.9961,0.012,1
+WIN_0274,Reposo horizontal,Reposo horizontal,0.9961,0.0119,1
+WIN_0275,Reposo horizontal,Reposo horizontal,0.9883,0.0109,1
+WIN_0276,Reposo horizontal,Reposo horizontal,0.9961,0.0105,1
+WIN_0277,Reposo horizontal,Reposo horizontal,0.9883,0.0103,1
+WIN_0278,Reposo horizontal,Reposo horizontal,0.9961,0.0103,1
+WIN_0279,Reposo horizontal,Reposo horizontal,0.9961,0.0103,1
+WIN_0280,Reposo horizontal,Reposo horizontal,0.9961,0.0102,1
+WIN_0281,Reposo horizontal,Reposo horizontal,0.9961,0.011,1
+WIN_0282,Reposo horizontal,Reposo horizontal,0.9961,0.0107,1
+WIN_0283,Reposo horizontal,Reposo horizontal,0.9961,0.0106,1
+WIN_0284,Reposo horizontal,Reposo horizontal,0.9922,0.0102,1
+WIN_0285,Reposo horizontal,Reposo horizontal,0.9961,0.0102,1
+WIN_0286,Reposo horizontal,Reposo horizontal,0.9961,0.0103,1
+WIN_0287,Reposo horizontal,Reposo horizontal,0.9961,0.0102,1
+WIN_0288,Reposo horizontal,Reposo horizontal,0.9766,0.0103,1
+WIN_0289,Reposo horizontal,Reposo horizontal,0.9961,0.0252,1
+WIN_0290,Reposo horizontal,Reposo horizontal,0.9922,0.0255,1
+WIN_0291,Reposo horizontal,Reposo horizontal,0.9766,0.0104,1
+WIN_0292,Reposo horizontal,Reposo horizontal,0.9961,0.0102,1
+WIN_0293,Reposo horizontal,Reposo horizontal,0.9961,0.0102,1
+WIN_0294,Reposo horizontal,Reposo horizontal,0.9961,0.0103,1
+WIN_0295,Reposo horizontal,Reposo horizontal,0.9961,0.0103,1
+WIN_0296,Reposo horizontal,Reposo horizontal,0.9961,0.0109,1
+WIN_0297,Reposo horizontal,Reposo horizontal,0.9961,0.0107,1
+WIN_0298,Reposo horizontal,Reposo horizontal,0.9961,0.0104,1
+WIN_0299,Reposo horizontal,Reposo horizontal,0.9961,0.0102,1
+WIN_0300,Reposo horizontal,Reposo horizontal,0.9961,0.0102,1
+WIN_0301,Inclinacion sostenida,Inclinacion sostenida,0.9961,0.0103,1
+WIN_0302,Inclinacion sostenida,Inclinacion sostenida,0.9883,0.0103,1
+WIN_0303,Inclinacion sostenida,Inclinacion sostenida,0.9766,0.0104,1
+WIN_0304,Inclinacion sostenida,Oscilacion,0.9961,0.0102,0
+WIN_0305,Inclinacion sostenida,Inclinacion sostenida,0.8281,0.0114,1
+WIN_0306,Inclinacion sostenida,Inclinacion sostenida,0.9766,0.0104,1
+WIN_0307,Inclinacion sostenida,Inclinacion sostenida,0.9961,0.0102,1
+WIN_0308,Inclinacion sostenida,Inclinacion sostenida,0.9844,0.0103,1
+WIN_0309,Inclinacion sostenida,Inclinacion sostenida,0.9961,0.0103,1
+WIN_0310,Inclinacion sostenida,Oscilacion,0.7695,0.0102,0
+WIN_0311,Inclinacion sostenida,Inclinacion sostenida,0.9961,0.0101,1
+WIN_0312,Inclinacion sostenida,Inclinacion sostenida,0.9961,0.0103,1
+WIN_0313,Inclinacion sostenida,Inclinacion sostenida,0.9922,0.0102,1
+WIN_0314,Inclinacion sostenida,Inclinacion sostenida,0.9961,0.0102,1
+WIN_0315,Inclinacion sostenida,Inclinacion sostenida,0.9961,0.0102,1
+WIN_0316,Inclinacion sostenida,Inclinacion sostenida,0.9922,0.0103,1
+WIN_0317,Inclinacion sostenida,Inclinacion sostenida,0.6914,0.0103,1
+WIN_0318,Inclinacion sostenida,Inclinacion sostenida,0.9961,0.0103,1
+WIN_0319,Inclinacion sostenida,Inclinacion sostenida,0.9492,0.0104,1
+WIN_0320,Inclinacion sostenida,Oscilacion,0.6445,0.0103,0
+WIN_0321,Inclinacion sostenida,Inclinacion sostenida,0.9805,0.0103,1
+WIN_0322,Inclinacion sostenida,Inclinacion sostenida,0.957,0.0104,1
+WIN_0323,Inclinacion sostenida,Inclinacion sostenida,0.9961,0.0103,1
+WIN_0324,Inclinacion sostenida,Inclinacion sostenida,0.8594,0.0103,1
+WIN_0325,Inclinacion sostenida,Inclinacion sostenida,0.8203,0.0104,1
+WIN_0326,Inclinacion sostenida,Inclinacion sostenida,0.9961,0.0103,1
+WIN_0327,Inclinacion sostenida,Inclinacion sostenida,0.9961,0.0109,1
+WIN_0328,Inclinacion sostenida,Oscilacion,0.9609,0.0106,0
+WIN_0329,Inclinacion sostenida,Inclinacion sostenida,0.9688,0.0102,1
+WIN_0330,Inclinacion sostenida,Inclinacion sostenida,0.9727,0.0104,1
+WIN_0331,Oscilacion,Oscilacion,0.9961,0.0102,1
+WIN_0332,Oscilacion,Oscilacion,0.9961,0.0102,1
+WIN_0333,Oscilacion,Oscilacion,0.9727,0.0101,1
+WIN_0334,Oscilacion,Oscilacion,0.9961,0.0101,1
+WIN_0335,Oscilacion,Oscilacion,0.9492,0.01,1
+WIN_0336,Oscilacion,Oscilacion,0.9922,0.0101,1
+WIN_0337,Oscilacion,Oscilacion,0.9961,0.0102,1
+WIN_0338,Oscilacion,Oscilacion,0.9922,0.0102,1
+WIN_0339,Oscilacion,Oscilacion,0.9844,0.0102,1
+WIN_0340,Oscilacion,Oscilacion,0.8477,0.0102,1
+WIN_0341,Oscilacion,Oscilacion,0.7539,0.0102,1
+WIN_0342,Oscilacion,Oscilacion,0.9961,0.0101,1
+WIN_0343,Oscilacion,Oscilacion,0.9375,0.0102,1
+WIN_0344,Oscilacion,Oscilacion,0.9844,0.0102,1
+WIN_0345,Oscilacion,Oscilacion,0.9844,0.0104,1
+WIN_0346,Oscilacion,Inclinacion sostenida,0.5,0.0103,0
+WIN_0347,Oscilacion,Oscilacion,0.9961,0.0101,1
+WIN_0348,Oscilacion,Oscilacion,0.9961,0.0103,1
+WIN_0349,Oscilacion,Oscilacion,0.9844,0.01,1
+WIN_0350,Oscilacion,Oscilacion,0.9961,0.0101,1
+WIN_0351,Oscilacion,Oscilacion,0.9961,0.0101,1
+WIN_0352,Oscilacion,Oscilacion,0.9961,0.0102,1
+WIN_0353,Oscilacion,Oscilacion,0.8477,0.0101,1
+WIN_0354,Oscilacion,Oscilacion,0.9961,0.0102,1
+WIN_0355,Oscilacion,Oscilacion,0.9961,0.0101,1
+WIN_0356,Oscilacion,Oscilacion,0.9844,0.0101,1
+WIN_0357,Oscilacion,Oscilacion,0.9961,0.01,1
+WIN_0358,Oscilacion,Oscilacion,0.9961,0.01,1
+WIN_0359,Oscilacion,Oscilacion,0.9727,0.0101,1
+WIN_0360,Oscilacion,Oscilacion,0.9961,0.0101,1

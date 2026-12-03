@@ -1,0 +1,4 @@
+escenario,condicion,resultado,detalle_cuantitativo
+1. Conexion estable,Nodos Edge y Fog activos en red local PC,APROBADO,10 eventos confirmados antes del corte; tablero actualizado.
+2. Interrupcion del enlace (30 s),Servidor Fog detenido 31.0 s mientras nodos Edge continuan generando,APROBADO,18 eventos encolados en corte; recuperacion total en 1376.4 ms.
+3. Reenvio / Deduplicacion,Reenvio explicito de 3 eventos ya confirmados hacia POST /api/events,APROBADO,3/3 rechazados como duplicate; 32/32 IDs unicos en SQLite.

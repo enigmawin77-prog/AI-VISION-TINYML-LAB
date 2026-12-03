@@ -1,0 +1,13 @@
+archivo,categoria,P01_esperado,P02_esperado,P03_esperado,P04_esperado,origen_datos,observacion
+frontal_01.png,frontal,LIBRE,OCUPADO,MANTENIMIENTO,LIBRE,SINTETICO_GENERADO_PC,Toma frontal estandar con cuatro tarjetas visibles.
+frontal_02.png,frontal,OCUPADO,MANTENIMIENTO,LIBRE,OCUPADO,SINTETICO_GENERADO_PC,Toma frontal con ligera rotacion individual de tarjetas.
+frontal_03.png,frontal,LIBRE,LIBRE,SIN_SENAL,MANTENIMIENTO,SINTETICO_GENERADO_PC,Toma frontal con puesto P03 vacio (Sin senal).
+frontal_04.png,frontal,MANTENIMIENTO,OCUPADO,OCUPADO,LIBRE,SINTETICO_GENERADO_PC,Toma frontal sobre fondo tipo madera clara.
+oblicua_01.png,oblicua,LIBRE,MANTENIMIENTO,OCUPADO,LIBRE,SINTETICO_GENERADO_PC,Toma oblicua lateral izquierda (~32 grados) con desplazamiento en encuadre.
+oblicua_02.png,oblicua,OCUPADO,SIN_SENAL,LIBRE,MANTENIMIENTO,SINTETICO_GENERADO_PC,Toma oblicua lateral derecha (~32 grados) con P02 sin tarjeta.
+oblicua_03.png,oblicua,MANTENIMIENTO,LIBRE,MANTENIMIENTO,OCUPADO,SINTETICO_GENERADO_PC,Toma oblicua en contrapicado con fuerte convergencia vertical.
+oblicua_04.png,oblicua,LIBRE,OCUPADO,LIBRE,SIN_SENAL,SINTETICO_GENERADO_PC,Toma oblicua compuesta (giro + inclinacion) con P04 sin tarjeta.
+iluminacion_01.png,iluminacion,OCUPADO,LIBRE,MANTENIMIENTO,OCUPADO,SINTETICO_GENERADO_PC,Escena subexpuesta (baja iluminacion severa) con sombra diagonal intensa.
+iluminacion_02.png,iluminacion,LIBRE,MANTENIMIENTO,OCUPADO,LIBRE,SINTETICO_GENERADO_PC,Luz calida tipo tungsteno (fuerte sesgo amarillo-naranja) y leve angulo.
+iluminacion_03.png,iluminacion,SIN_SENAL,MANTENIMIENTO,LIBRE,OCUPADO,SINTETICO_GENERADO_PC,"Luz fria LED con sombra dura de 55%, reflejo especular y P01 vacio."
+iluminacion_04.png,iluminacion,MANTENIMIENTO,OCUPADO,SIN_SENAL,LIBRE,SINTETICO_GENERADO_PC,"Sobreexposicion severa con destello central, bajo contraste y P03 vacio."

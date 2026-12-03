@@ -1,0 +1,36 @@
+=== REPORTE DE CLASIFICACION EJERCICIO 2 (DATOS SINTETICOS) ===
+Equipo de medicion: Windows-11-10.0.26200-SP0 | Python 3.14.7 | TF 2.22.0-rc0
+Parametros totales CNN: 11739
+
+--- Keras (.keras) ---
+               precision    recall  f1-score   support
+
+        LIBRE     1.0000    0.9000    0.9474        40
+      OCUPADO     0.9756    1.0000    0.9877        40
+MANTENIMIENTO     0.9070    0.9750    0.9398        40
+
+     accuracy                         0.9583       120
+    macro avg     0.9609    0.9583    0.9583       120
+ weighted avg     0.9609    0.9583    0.9583       120
+
+--- TFLite float32 ---
+               precision    recall  f1-score   support
+
+        LIBRE     1.0000    0.9000    0.9474        40
+      OCUPADO     0.9756    1.0000    0.9877        40
+MANTENIMIENTO     0.9070    0.9750    0.9398        40
+
+     accuracy                         0.9583       120
+    macro avg     0.9609    0.9583    0.9583       120
+ weighted avg     0.9609    0.9583    0.9583       120
+
+--- TFLite INT8 ---
+               precision    recall  f1-score   support
+
+        LIBRE     1.0000    0.9000    0.9474        40
+      OCUPADO     0.9756    1.0000    0.9877        40
+MANTENIMIENTO     0.9070    0.9750    0.9398        40
+
+     accuracy                         0.9583       120
+    macro avg     0.9609    0.9583    0.9583       120
+ weighted avg     0.9609    0.9583    0.9583       120

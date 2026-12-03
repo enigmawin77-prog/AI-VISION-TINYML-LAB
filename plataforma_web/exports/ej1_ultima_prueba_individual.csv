@@ -1,0 +1,5 @@
+archivo,puesto,estado_esperado,detectado_config_a,detectado_config_b,acierto_config_a,acierto_config_b
+usr_1796254762_test_up.png,P01,N/A,LIBRE,LIBRE,,
+usr_1796254762_test_up.png,P02,N/A,OCUPADO,OCUPADO,,
+usr_1796254762_test_up.png,P03,N/A,MANTENIMIENTO,MANTENIMIENTO,,
+usr_1796254762_test_up.png,P04,N/A,LIBRE,LIBRE,,

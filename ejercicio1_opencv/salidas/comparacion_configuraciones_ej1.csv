@@ -1,0 +1,3 @@
+configuracion,estados_evaluados,aciertos_totales,porcentaje_aciertos,aciertos_frontales_16,aciertos_oblicuas_16,aciertos_iluminacion_16
+Configuracion A (Baseline: ROI fija + HSV bruto),48,40,83.33,16,12,12
+Configuracion B (Propuesta: Homografia + Gray-World + CLAHE + LAB),48,48,100.0,16,16,16

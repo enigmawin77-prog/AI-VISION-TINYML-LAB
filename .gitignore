@@ -1,0 +1,19 @@
+# Entornos y artefactos temporales Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Bloqueos temporales de Office (Word / PowerPoint)
+~$*.docx
+~$*.pptx
+*.tmp
+
+# Artefactos temporales generados en runtime por la plataforma web
+plataforma_web/previews/*.png
+plataforma_web/uploads/**
+plataforma_web/exports/*.zip
+plataforma_web/platform_state.db
+ejercicio4_edge_fog/salidas/queue_*.db
+.pytest_cache/

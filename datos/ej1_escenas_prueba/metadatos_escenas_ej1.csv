@@ -1,0 +1,13 @@
+archivo,categoria,fondo,perspectiva_tablero,brillo_delta,contraste_alpha,sombra_intensidad,temperatura_bgr,reflejo_intensidad,sha256,origen_datos
+frontal_01.png,frontal,pared_clara,frontal,2.0,1.02,0.08,"(1.0, 1.0, 1.0)",0.0,59ac4adc6355f732a00144e5ea1ccb61648a644571ca927d43062e15f9fce230,SINTETICO_GENERADO_PC
+frontal_02.png,frontal,tablero_beige,frontal,-4.0,1.05,0.1,"(0.99, 1.0, 1.01)",0.0,a85469556d7df0a0ae1496c43141970f1ce7b33a7dfdc7d43df9b09b6fd7bb2b,SINTETICO_GENERADO_PC
+frontal_03.png,frontal,metal_cepillado,frontal,4.0,1.0,0.12,"(1.01, 1.0, 0.99)",0.05,ee1a579ded44c5355aed10038359a644b483c142f97ca4963ab4294604bef150,SINTETICO_GENERADO_PC
+frontal_04.png,frontal,madera_clara,frontal,0.0,1.03,0.06,"(1.0, 1.0, 1.0)",0.0,a256964b8339b9d7cfb29fd571d935b3c122667e772bb0ed1b9a2eb4e3ba742e,SINTETICO_GENERADO_PC
+oblicua_01.png,oblicua,pared_clara,left_yaw,0.0,1.02,0.16,"(1.0, 1.0, 1.0)",0.0,081e3ef7b45978dee9dddc83a603476b363f97d95f6e8f75ad5600b8a8c079c6,SINTETICO_GENERADO_PC
+oblicua_02.png,oblicua,tablero_beige,right_yaw,-4.0,1.04,0.18,"(0.98, 1.0, 1.02)",0.0,ceccc730008483147cf868d9c3340d82d938c61fd8d1608742fa349e09e30ed1,SINTETICO_GENERADO_PC
+oblicua_03.png,oblicua,metal_cepillado,low_pitch,3.0,1.03,0.18,"(1.0, 1.0, 1.0)",0.08,f0d7d2e640385e54fff74375fa9fc7711e06ba661fb675c4c1a4dfa7a150b5b4,SINTETICO_GENERADO_PC
+oblicua_04.png,oblicua,madera_clara,compound,-8.0,1.06,0.24,"(1.02, 1.0, 0.97)",0.05,87ff910e0ab4d43db6bc3192761fa96433a78c3a4e815c8d460bb72e841af938,SINTETICO_GENERADO_PC
+iluminacion_01.png,iluminacion,pared_clara,frontal,-62.0,0.68,0.48,"(1.04, 0.99, 0.95)",0.0,47b0e7e92c636987f94982abe369614a1cfbc4f6d1841b9d025b6a5d5c76098e,SINTETICO_GENERADO_PC
+iluminacion_02.png,iluminacion,tablero_beige,slight_yaw,10.0,0.92,0.22,"(0.72, 0.98, 1.28)",0.06,05e8863406d5b211b0560fa839328a05285509f7d5efc321a2e3970b3625af8d,SINTETICO_GENERADO_PC
+iluminacion_03.png,iluminacion,metal_cepillado,frontal,-18.0,1.16,0.55,"(1.18, 1.02, 0.86)",0.3,39e4ad74802a737ba36e9d32fc6a2f6065bb13cacbc8edf55da3a628ac895b29,SINTETICO_GENERADO_PC
+iluminacion_04.png,iluminacion,mesa_oscura,slight_pitch,52.0,0.72,0.18,"(1.0, 1.02, 1.05)",0.42,04e781577f92e8fe901deb449f5518afd2733b9fd5297ec6bbbce8adc0dc3df4,SINTETICO_GENERADO_PC

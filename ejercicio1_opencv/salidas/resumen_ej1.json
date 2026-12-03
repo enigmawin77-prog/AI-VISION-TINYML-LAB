@@ -1,0 +1,142 @@
+{
+  "python_version": "3.14.7",
+  "opencv_version": "5.0.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "total_states": 48,
+  "correct_a": 40,
+  "accuracy_a_pct": 83.33,
+  "correct_b": 48,
+  "accuracy_b_pct": 100.0,
+  "category_breakdown": {
+    "frontal": {
+      "total": 16,
+      "a": 16,
+      "b": 16
+    },
+    "oblicua": {
+      "total": 16,
+      "a": 12,
+      "b": 16
+    },
+    "iluminacion": {
+      "total": 16,
+      "a": 12,
+      "b": 16
+    }
+  },
+  "errors_a": [
+    {
+      "archivo": "oblicua_01.png",
+      "categoria": "oblicua",
+      "puesto": "P04",
+      "estado_esperado": "LIBRE",
+      "detectado_config_a": "SIN_SENAL",
+      "acierto_config_a": 0,
+      "detectado_config_b": "LIBRE",
+      "acierto_config_b": 1,
+      "rectificacion_tablero": true,
+      "detalle_a": "{\"max_ratio\": 0.2174, \"ratios\": {\"LIBRE\": 0.21736231884057972, \"MANTENIMIENTO\": 0.0, \"OCUPADO\": 0.0}}",
+      "detalle_b": "{\"card_area_ratio\": 0.2694, \"med_h\": 72.0, \"med_a\": -42.0, \"med_b\": 28.0}",
+      "tipo_dato": "SINTETICO_PC"
+    },
+    {
+      "archivo": "oblicua_02.png",
+      "categoria": "oblicua",
+      "puesto": "P03",
+      "estado_esperado": "LIBRE",
+      "detectado_config_a": "SIN_SENAL",
+      "acierto_config_a": 0,
+      "detectado_config_b": "LIBRE",
+      "acierto_config_b": 1,
+      "rectificacion_tablero": true,
+      "detalle_a": "{\"max_ratio\": 0.1954, \"ratios\": {\"LIBRE\": 0.1953913043478261, \"MANTENIMIENTO\": 0.0, \"OCUPADO\": 0.0}}",
+      "detalle_b": "{\"card_area_ratio\": 0.2939, \"med_h\": 72.0, \"med_a\": -40.0, \"med_b\": 26.0}",
+      "tipo_dato": "SINTETICO_PC"
+    },
+    {
+      "archivo": "oblicua_03.png",
+      "categoria": "oblicua",
+      "puesto": "P01",
+      "estado_esperado": "MANTENIMIENTO",
+      "detectado_config_a": "SIN_SENAL",
+      "acierto_config_a": 0,
+      "detectado_config_b": "MANTENIMIENTO",
+      "acierto_config_b": 1,
+      "rectificacion_tablero": true,
+      "detalle_a": "{\"max_ratio\": 0.1928, \"ratios\": {\"LIBRE\": 0.0, \"MANTENIMIENTO\": 0.19281159420289856, \"OCUPADO\": 0.0}}",
+      "detalle_b": "{\"card_area_ratio\": 0.1158, \"med_h\": 27.0, \"med_a\": -6.0, \"med_b\": 67.0}",
+      "tipo_dato": "SINTETICO_PC"
+    },
+    {
+      "archivo": "oblicua_03.png",
+      "categoria": "oblicua",
+      "puesto": "P02",
+      "estado_esperado": "LIBRE",
+      "detectado_config_a": "SIN_SENAL",
+      "acierto_config_a": 0,
+      "detectado_config_b": "LIBRE",
+      "acierto_config_b": 1,
+      "rectificacion_tablero": true,
+      "detalle_a": "{\"max_ratio\": 0.168, \"ratios\": {\"LIBRE\": 0.16797101449275362, \"MANTENIMIENTO\": 0.0, \"OCUPADO\": 0.0}}",
+      "detalle_b": "{\"card_area_ratio\": 0.1228, \"med_h\": 68.0, \"med_a\": -53.0, \"med_b\": 38.0}",
+      "tipo_dato": "SINTETICO_PC"
+    },
+    {
+      "archivo": "iluminacion_01.png",
+      "categoria": "iluminacion",
+      "puesto": "P01",
+      "estado_esperado": "OCUPADO",
+      "detectado_config_a": "SIN_SENAL",
+      "acierto_config_a": 0,
+      "detectado_config_b": "OCUPADO",
+      "acierto_config_b": 1,
+      "rectificacion_tablero": true,
+      "detalle_a": "{\"max_ratio\": 0.0, \"ratios\": {\"LIBRE\": 0.0, \"MANTENIMIENTO\": 0.0, \"OCUPADO\": 0.0}}",
+      "detalle_b": "{\"card_area_ratio\": 0.4174, \"med_h\": 178.0, \"med_a\": 21.0, \"med_b\": 8.0}",
+      "tipo_dato": "SINTETICO_PC"
+    },
+    {
+      "archivo": "iluminacion_01.png",
+      "categoria": "iluminacion",
+      "puesto": "P02",
+      "estado_esperado": "LIBRE",
+      "detectado_config_a": "SIN_SENAL",
+      "acierto_config_a": 0,
+      "detectado_config_b": "LIBRE",
+      "acierto_config_b": 1,
+      "rectificacion_tablero": true,
+      "detalle_a": "{\"max_ratio\": 0.0003, \"ratios\": {\"LIBRE\": 0.0002898550724637681, \"MANTENIMIENTO\": 0.0, \"OCUPADO\": 0.0}}",
+      "detalle_b": "{\"card_area_ratio\": 0.3469, \"med_h\": 65.0, \"med_a\": -19.0, \"med_b\": 13.0}",
+      "tipo_dato": "SINTETICO_PC"
+    },
+    {
+      "archivo": "iluminacion_01.png",
+      "categoria": "iluminacion",
+      "puesto": "P03",
+      "estado_esperado": "MANTENIMIENTO",
+      "detectado_config_a": "SIN_SENAL",
+      "acierto_config_a": 0,
+      "detectado_config_b": "MANTENIMIENTO",
+      "acierto_config_b": 1,
+      "rectificacion_tablero": true,
+      "detalle_a": "{\"max_ratio\": 0.0364, \"ratios\": {\"LIBRE\": 0.0, \"MANTENIMIENTO\": 0.036405797101449276, \"OCUPADO\": 0.0}}",
+      "detalle_b": "{\"card_area_ratio\": 0.3442, \"med_h\": 27.0, \"med_a\": -5.0, \"med_b\": 33.0}",
+      "tipo_dato": "SINTETICO_PC"
+    },
+    {
+      "archivo": "iluminacion_01.png",
+      "categoria": "iluminacion",
+      "puesto": "P04",
+      "estado_esperado": "OCUPADO",
+      "detectado_config_a": "SIN_SENAL",
+      "acierto_config_a": 0,
+      "detectado_config_b": "OCUPADO",
+      "acierto_config_b": 1,
+      "rectificacion_tablero": true,
+      "detalle_a": "{\"max_ratio\": 0.043, \"ratios\": {\"LIBRE\": 0.0, \"MANTENIMIENTO\": 0.0, \"OCUPADO\": 0.042956521739130435}}",
+      "detalle_b": "{\"card_area_ratio\": 0.3609, \"med_h\": 177.0, \"med_a\": 20.0, \"med_b\": 7.0}",
+      "tipo_dato": "SINTETICO_PC"
+    }
+  ],
+  "errors_b": []
+}

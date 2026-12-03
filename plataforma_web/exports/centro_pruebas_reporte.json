@@ -1,0 +1,196 @@
+{
+  "generated_at": "2026-12-02T18:40:21-05:00",
+  "physical_hardware_note": "Pruebas ejecutadas en computadora con datos sintéticos; placa Arduino Nano 33 BLE Sense Rev2 no conectada.",
+  "tests": [
+    {
+      "exercise_id": "ej1",
+      "name": "Ejercicio 1 – Inspección visual OpenCV (48 estados)",
+      "status": "passed",
+      "executed_at": "2026-12-02T18:40:21-05:00",
+      "metric_summary": "Config A: 83.33% | Config B: 100.0% (48/48)",
+      "passed_checks": 4,
+      "total_checks": 4,
+      "error_message": null,
+      "detail": {
+        "accuracy_a_pct": 83.33,
+        "accuracy_b_pct": 100.0
+      }
+    },
+    {
+      "exercise_id": "ej2",
+      "name": "Ejercicio 2 – Clasificador CNN y TFLite float32/INT8",
+      "status": "passed",
+      "executed_at": "2026-12-02T18:39:09-05:00",
+      "metric_summary": "Anti-fuga OK | INT8 19.16 KiB | Acc=95.83% | 0.3209 ms",
+      "passed_checks": 5,
+      "total_checks": 5,
+      "error_message": null,
+      "detail": {
+        "leakage_free": true,
+        "float32_acc_pct": 95.83,
+        "int8_acc_pct": 95.83,
+        "int8_size_kib": 19.16,
+        "int8_mean_ms": 0.3209
+      }
+    },
+    {
+      "exercise_id": "ej3",
+      "name": "Ejercicio 3 – TinyML Acelerómetro (Simulación PC)",
+      "status": "passed",
+      "executed_at": "2026-12-02T18:39:10-05:00",
+      "metric_summary": "PC: 94.44% (90 ventanas), 8.49 KiB | Placa física Rev2 PENDIENTE",
+      "passed_checks": 5,
+      "total_checks": 5,
+      "error_message": null,
+      "detail": {
+        "tflite_size_kib": 8.49,
+        "test_windows": 90,
+        "accuracy_pct_synthetic": 94.44,
+        "pc_mean_ms": 0.029,
+        "physical_board": "PENDIENTE (sin Arduino Nano 33 BLE Sense Rev2)"
+      }
+    },
+    {
+      "exercise_id": "ej4",
+      "name": "Ejercicio 4 – Sistema Edge y Fog (Corte 30 s + SQLite)",
+      "status": "passed",
+      "executed_at": "2026-12-02T17:59:01-05:00",
+      "metric_summary": "32/32 únicos | Corte 31.01s recuperado en 1428.17 ms",
+      "passed_checks": 5,
+      "total_checks": 5,
+      "error_message": null,
+      "detail": {
+        "mode": "SIMULACION_PC_PROCESOS_INDEPENDIENTES",
+        "total_events_generated": 32,
+        "visual_events_generated": 18,
+        "motion_events_generated": 14,
+        "unique_event_ids_in_fog_sqlite": 32,
+        "duplicate_attempts_blocked": 3,
+        "outage_duration_s": 31.01,
+        "queued_during_outage": 17,
+        "recovery_drain_ms": 1428.17,
+        "mean_send_to_ack_ms": 30.352,
+        "p95_send_to_ack_ms": 28.548,
+        "max_send_to_ack_ms": 514.983,
+        "final_station_states": {
+          "P01": "LIBRE",
+          "P02": "MANTENIMIENTO",
+          "P03": "OCUPADO",
+          "P04": "LIBRE"
+        },
+        "latest_motion_state": "Oscilacion"
+      }
+    }
+  ],
+  "files_verification": {
+    "present": 21,
+    "total": 21,
+    "items": [
+      {
+        "path": "generador_imagenes.py",
+        "exists": true,
+        "size_kb": 30.54
+      },
+      {
+        "path": "datos/ej1_escenas_prueba/etiquetas_referencia_ej1.csv",
+        "exists": true,
+        "size_kb": 1.83
+      },
+      {
+        "path": "datos/ej2_recortes_tarjetas/dataset_manifest_ej2.csv",
+        "exists": true,
+        "size_kb": 130.71
+      },
+      {
+        "path": "ejercicio1_opencv/ejercicio1_opencv.py",
+        "exists": true,
+        "size_kb": 24.45
+      },
+      {
+        "path": "ejercicio1_opencv/salidas/detalle_48_estados_ej1.csv",
+        "exists": true,
+        "size_kb": 12.87
+      },
+      {
+        "path": "ejercicio2_tensorflow/ejercicio2_clasificador_colab.ipynb",
+        "exists": true,
+        "size_kb": 148.57
+      },
+      {
+        "path": "ejercicio2_tensorflow/modelos/modelo_tarjetas_keras.keras",
+        "exists": true,
+        "size_kb": 185.55
+      },
+      {
+        "path": "ejercicio2_tensorflow/modelos/modelo_tarjetas_float32.tflite",
+        "exists": true,
+        "size_kb": 50.37
+      },
+      {
+        "path": "ejercicio2_tensorflow/modelos/modelo_tarjetas_int8.tflite",
+        "exists": true,
+        "size_kb": 19.16
+      },
+      {
+        "path": "ejercicio3_tinyml/acelerometro.csv",
+        "exists": true,
+        "size_kb": 1662.9
+      },
+      {
+        "path": "ejercicio3_tinyml/movimiento.tflite",
+        "exists": true,
+        "size_kb": 8.49
+      },
+      {
+        "path": "ejercicio3_tinyml/modelo.h",
+        "exists": true,
+        "size_kb": 53.49
+      },
+      {
+        "path": "ejercicio3_tinyml/movimiento.ino",
+        "exists": true,
+        "size_kb": 5.08
+      },
+      {
+        "path": "ejercicio4_edge_fog/fog_server.py",
+        "exists": true,
+        "size_kb": 7.61
+      },
+      {
+        "path": "ejercicio4_edge_fog/edge_visual_node.py",
+        "exists": true,
+        "size_kb": 6.55
+      },
+      {
+        "path": "ejercicio4_edge_fog/edge_motion_node.py",
+        "exists": true,
+        "size_kb": 5.1
+      },
+      {
+        "path": "ejercicio4_edge_fog/salidas/fog_data.db",
+        "exists": true,
+        "size_kb": 36.0
+      },
+      {
+        "path": "docs/INFORME_FINAL_SEMANA_16.docx",
+        "exists": true,
+        "size_kb": 4577.04
+      },
+      {
+        "path": "docs/PRESENTACION_SEMANA_16.pptx",
+        "exists": true,
+        "size_kb": 4428.79
+      },
+      {
+        "path": "docs/MANUAL_INSTALACION.md",
+        "exists": true,
+        "size_kb": 2.23
+      },
+      {
+        "path": "README.md",
+        "exists": true,
+        "size_kb": 7.82
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+=== RESUMEN REAL EJERCICIO 2 (DATOS SINTETICOS) ===
+                   version_modelo precision_datos  tamano_kib  aciertos_pct_sintetico  inferencia_media_ms  inferencia_p95_ms  cumple_presupuesto_256kib_100ms
+      TensorFlow / Keras (.keras)         float32      185.55                   95.00              56.1364            59.5047                             True
+LiteRT / TFLite float32 (.tflite)         float32       50.37                   95.00               0.2186             0.3453                             True
+   LiteRT / TFLite INT8 (.tflite)            int8       19.16                   94.17               0.3174             0.3777                             True
+
+=== RESUMEN REAL EJERCICIO 3 (TINYML SIMULADO EN PC) ===
+Modelo: movimiento.tflite (8696 B = 8.49 KiB) | Acc(S4)=97.78% | Latencia PC=0.0106 ms
+Objetivo: Arduino Nano 33 BLE Sense Rev2 (seleccion de desarrollo, NO probada fisicamente) | Estado fisico: PENDIENTE (sin placa Arduino fisica; no se reporta RAM/Flash compilada real)
+
+=== RESUMEN REAL EJERCICIO 4 (PRUEBA MULTIPROCESO PC) ===
+Generados=32 | Unicos SQLite=32 | Duplicados bloqueados=3
+Corte=31.01 s | Encolados=18 | Recuperacion=1559.31 ms | Media ACK=14.088 ms
